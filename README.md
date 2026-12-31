@@ -1,6 +1,6 @@
 # 🍄 Super Mario Bros AI — Double Deep Q-Network (Double DQN)
 
-An AI agent that learns to play and **beat World 1-1** of **Super Mario Bros** from raw pixels using **PyTorch** and **Double Deep Q-Networks (Double DQN)** — trained on GPU (Google Colab / CUDA) and played back locally.
+An AI agent that learns to play and **beat World 1-1** of **Super Mario Bros** from raw pixels using **PyTorch** and **Double Deep Q-Networks (Double DQN)** — trained locally on my own GPU (`NVIDIA GeForce RTX 4050 Laptop GPU` / CUDA).
 
 <p align="center">
   <img src="assets/mario_demo.gif" alt="Trained Double DQN Mario Clearing World 1-1" width="520" />
@@ -20,14 +20,36 @@ Training progress parsed directly from [`runs/supermario.log`](runs/supermario.l
   <img src="assets/training_progress.png" alt="Super Mario Bros Double DQN Training Progress" width="880" />
 </p>
 
-| Milestone | Episode | Reward | `x_pos` | Level Cleared |
-| :--- | :---: | :---: | :---: | :---: |
-| Early exploration | `1` | `224.0` | `290` | `False` |
-| Past first obstacles | `7` | `1025.0` | `1132` | `False` |
-| Mid-level progress | `129` | `1869.0` | `2012` | `False` |
-| Near the end | `2451` | `2324.0` | `2469` | `False` |
-| **First Win** | **`2664`** | **`2998.0`** | **`3161`** | **`True`** |
-| **Best Speedrun** | **`7358`** | **`3050.0`** | **`3161`** | **`True`** |
+| Episode | Reward | `x_pos` | Level Cleared |
+| :---: | :---: | :---: | :---: |
+| `1` | `224.0` | `290` | `False` |
+| `2` | `635.0` | `722` | `False` |
+| `6` | `638.0` | `722` | `False` |
+| `7` | `1025.0` | `1132` | `False` |
+| `11` | `1169.0` | `1518` | `False` |
+| `17` | `1332.0` | `1675` | `False` |
+| `46` | `1439.0` | `1670` | `False` |
+| `100` | `1461.0` | `1676` | `False` |
+| `128` | `1687.0` | `1791` | `False` |
+| `129` | `1869.0` | `2012` | `False` |
+| `542` | `1921.0` | `2029` | `False` |
+| `864` | `1924.0` | `2025` | `False` |
+| `1001` | `1926.0` | `2028` | `False` |
+| `2451` | `2324.0` | `2469` | `False` |
+| **`2664` (First Win)** | **`2998.0`** | **`3161`** | **`True`** |
+| `4740` | `3041.0` | `3161` | `True` |
+| `7358` | `3050.0` | `3161` | `True` |
+| `10947` | `3055.0` | `3161` | `True` |
+| `11706` | `3056.0` | `3161` | `True` |
+| `12357` | `3057.0` | `3161` | `True` |
+| `12734` | `3060.0` | `3161` | `True` |
+| `14916` | `3062.0` | `3161` | `True` |
+| `15473` | `3065.0` | `3161` | `True` |
+| `17562` | `3066.0` | `3161` | `True` |
+| `24164` | `3067.0` | `3161` | `True` |
+| **`27239` (Best)** | **`3068.0`** | **`3161`** | **`True`** |
+
+*(An earlier short run at lines 1–5 of [`runs/supermario.log`](runs/supermario.log#L1-L5) reached `2305.0` at episode `443` before this full training run started from episode `1`.)*
 
 ---
 
@@ -109,13 +131,3 @@ python agent.py supermario --train --resume
 python agent.py supermario
 ```
 *(You can also omit `supermario` since it is the default parameter set.)*
-
-### 5. Training on Google Colab (T4 GPU)
-1. Upload `agent.py`, `dqn.py`, `experience_replay.py`, and `parameters.yml` (or mount Google Drive).
-2. Enable **Runtime → Change runtime type → T4 GPU**.
-3. Run:
-   ```python
-   !pip install gym==0.26.2 gym-super-mario-bros==7.4.0 nes-py numpy pillow PyYAML
-   !python agent.py supermario --train --episodes 500
-   ```
-4. Download `runs/supermario.pt` and `runs/supermario.log` back to your local `runs/` folder and run `python agent.py`.
