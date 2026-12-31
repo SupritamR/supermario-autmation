@@ -1,0 +1,17 @@
+supermario:
+  env_id: SuperMarioBros-1-1-v0
+  actions: right_only            # right_only | simple_movement | complex_movement
+  frame_skip: 4
+  frame_stack: 4
+  frame_size: 84
+  epsilon_init: 1.0
+  epsilon_min: 0.05
+  epsilon_decay: 0.99998         # per-step decay (~150k steps to reach epsilon_min)
+  replay_memory_size: 30000
+  mini_batch_size: 32
+  learning_starts: 1000
+  learn_every: 4
+  network_sync_rate: 5000
+  alpha: 0.00025
+  gamma: 0.9
+  reward_threshold: 10000
